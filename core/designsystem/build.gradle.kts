@@ -12,7 +12,9 @@ kotlin {
         commonMain {
             dependencies {
                 implementation(libs.kotlin.stdlib)
-                // Add KMP dependencies here
+                implementation(compose.components.uiToolingPreview)
+                implementation(compose.components.resources)
+                implementation(projects.core.presentation)
             }
         }
 

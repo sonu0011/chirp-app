@@ -13,9 +13,9 @@ kotlin {
             dependencies {
                 implementation(libs.kotlin.stdlib)
                 implementation(projects.core.domain)
-                implementation(projects.core.designsystem)
                 implementation(compose.components.resources)
                 implementation(libs.material3.adaptive)
+                implementation(compose.components.uiToolingPreview)
             }
         }
 

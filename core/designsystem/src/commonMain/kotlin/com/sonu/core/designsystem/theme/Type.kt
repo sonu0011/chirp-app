@@ -1,4 +1,4 @@
-package com.sonu.core.presentation.theme
+package com.sonu.core.designsystem.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
@@ -6,12 +6,12 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
-import chirp.core.presentation.generated.resources.Res
-import chirp.core.presentation.generated.resources.plusjakartasans_bold
-import chirp.core.presentation.generated.resources.plusjakartasans_light
-import chirp.core.presentation.generated.resources.plusjakartasans_medium
-import chirp.core.presentation.generated.resources.plusjakartasans_regular
-import chirp.core.presentation.generated.resources.plusjakartasans_semibold
+import chirp.core.designsystem.generated.resources.Res
+import chirp.core.designsystem.generated.resources.plusjakartasans_bold
+import chirp.core.designsystem.generated.resources.plusjakartasans_light
+import chirp.core.designsystem.generated.resources.plusjakartasans_medium
+import chirp.core.designsystem.generated.resources.plusjakartasans_regular
+import chirp.core.designsystem.generated.resources.plusjakartasans_semibold
 import org.jetbrains.compose.resources.Font
 
 val PlusJakartaSans

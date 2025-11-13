@@ -6,7 +6,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
-import com.sonu.core.presentation.theme.ChirpTheme
+import com.sonu.auth.presentation.register.RegisterRoot
+import com.sonu.core.designsystem.theme.ChirpTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -14,7 +15,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             ChirpTheme {
-                App()
+                RegisterRoot()
             }
         }
     }

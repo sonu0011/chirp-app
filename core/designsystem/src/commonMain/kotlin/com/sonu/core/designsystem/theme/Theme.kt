@@ -1,4 +1,4 @@
-package com.sonu.core.presentation.theme
+package com.sonu.core.designsystem.theme
 
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.darkColorScheme
