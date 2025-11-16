@@ -2,6 +2,7 @@ package com.sonu.core.domain.auth
 
 import com.sonu.core.domain.util.DataError
 import com.sonu.core.domain.util.EmptyResult
+import com.sonu.core.domain.util.Result
 
 interface AuthService {
     suspend fun register(
@@ -15,4 +16,9 @@ interface AuthService {
     ): EmptyResult<DataError.Remote>
 
     suspend fun verifyEmail(token: String): EmptyResult<DataError.Remote>
+
+    suspend fun login(
+        email: String,
+        password: String
+    ): Result<AuthInfo, DataError.Remote>
 }

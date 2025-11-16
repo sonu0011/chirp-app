@@ -28,7 +28,7 @@ sealed interface Result<out D, out E : Error> {
  * @param map The function to apply to the data if the result is a success.
  * @return A new [Result] with the transformed data or the original error.
  */
-internal fun <T, E : Error, R> Result<T, E>.map(map: (T) -> R): Result<R, E> {
+inline fun <T, E : Error, R> Result<T, E>.map(map: (T) -> R): Result<R, E> {
     return when (this) {
         is Result.Failure -> Result.Failure(error)
         is Result.Success -> Result.Success(map(data))

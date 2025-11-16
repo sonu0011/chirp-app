@@ -1,13 +1,20 @@
 package com.sonu.core.data.auth
 
+import com.sonu.core.data.auth.mappers.toDomain
+import com.sonu.core.data.dto.AuthInfoSerializable
 import com.sonu.core.data.dto.requests.EmailRequest
+import com.sonu.core.data.dto.requests.LoginRequest
 import com.sonu.core.data.dto.requests.RegisterRequest
 import com.sonu.core.data.networking.get
 import com.sonu.core.data.networking.post
+import com.sonu.core.domain.auth.AuthInfo
 import com.sonu.core.domain.auth.AuthService
 import com.sonu.core.domain.util.DataError
 import com.sonu.core.domain.util.EmptyResult
+import com.sonu.core.domain.util.Result
+import com.sonu.core.domain.util.map
 import io.ktor.client.HttpClient
+
 
 class KtorAuthService(
     private val httpClient: HttpClient
@@ -39,5 +46,20 @@ class KtorAuthService(
             route = "/auth/verify",
             queryParams = mapOf("token" to token)
         )
+    }
+
+    override suspend fun login(
+        email: String,
+        password: String
+    ): Result<AuthInfo, DataError.Remote> {
+        return httpClient.post<LoginRequest, AuthInfoSerializable>(
+            route = "/auth/login",
+            body = LoginRequest(
+                email = email,
+                password = password
+            )
+        ).map { authInfoSerializable ->
+            authInfoSerializable.toDomain()
+        }
     }
 }

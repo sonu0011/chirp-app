@@ -38,12 +38,13 @@ import org.koin.compose.viewmodel.koinViewModel
 fun RegisterRoot(
     viewModel: RegisterViewModel = koinViewModel(),
     onRegisterSuccess: (String) -> Unit,
+    onLoginButtonClick: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackBarHostState = remember { SnackbarHostState() }
 
     ObserveAsEvents(viewModel.events) { event ->
-        when(event) {
+        when (event) {
             is RegisterEvent.Success -> {
                 onRegisterSuccess(event.email)
             }
@@ -53,7 +54,8 @@ fun RegisterRoot(
     RegisterScreen(
         state = state,
         onAction = viewModel::onAction,
-        snackBarHostState = snackBarHostState
+        snackBarHostState = snackBarHostState,
+        onLoginButtonClick = onLoginButtonClick
     )
 }
 
@@ -62,6 +64,7 @@ fun RegisterScreen(
     state: RegisterState,
     onAction: (RegisterAction) -> Unit,
     snackBarHostState: SnackbarHostState,
+    onLoginButtonClick: () -> Unit,
 ) {
 
     ChirpSnackBarScaffold(
@@ -129,7 +132,7 @@ fun RegisterScreen(
             ChirpButton(
                 text = stringResource(Res.string.login),
                 onClick = {
-                    onAction(RegisterAction.OnLoginClick)
+                    onLoginButtonClick()
                 },
                 style = ChirpButtonStyle.SECONDARY,
                 modifier = Modifier
@@ -148,7 +151,8 @@ private fun Preview() {
         RegisterScreen(
             state = RegisterState(),
             onAction = {},
-            snackBarHostState = SnackbarHostState()
+            snackBarHostState = SnackbarHostState(),
+            onLoginButtonClick = {}
         )
     }
 }
