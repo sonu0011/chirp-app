@@ -15,6 +15,9 @@ kotlin {
                 implementation(compose.components.uiToolingPreview)
                 implementation(compose.components.resources)
                 implementation(projects.core.presentation)
+
+                implementation(libs.coil.compose)
+                implementation(libs.coil.network.ktor)
             }
         }
 
