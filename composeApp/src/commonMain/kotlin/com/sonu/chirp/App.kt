@@ -1,15 +1,44 @@
 package com.sonu.chirp
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.rememberNavController
+import com.sonu.auth.presentation.navigation.AuthGraphRoutes
+import com.sonu.chat.presentation.chat_list.ChatListRoute
 import com.sonu.chirp.navigation.DeepLinkListener
 import com.sonu.chirp.navigation.NavigationRoot
+import com.sonu.core.designsystem.theme.ChirpTheme
 import org.jetbrains.compose.ui.tooling.preview.Preview
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 @Preview
-fun App() {
+fun App(
+    onAuthenticationChecked: () -> Unit = {},
+    viewModel: MainViewModel = koinViewModel()
+) {
     val navController = rememberNavController()
-    DeepLinkListener(navController)
-    NavigationRoot(navController)
+    val state by viewModel.state.collectAsStateWithLifecycle()
+
+    LaunchedEffect(state.isCheckingAuth) {
+        if (!state.isCheckingAuth) {
+            onAuthenticationChecked()
+        }
+    }
+
+    ChirpTheme {
+        if (!state.isCheckingAuth) {
+            NavigationRoot(
+                navController = navController,
+                startDestination = if (state.isLoggedIn) {
+                    ChatListRoute
+                } else {
+                    AuthGraphRoutes.Graph
+                }
+            )
+            DeepLinkListener(navController)
+        }
+    }
 }

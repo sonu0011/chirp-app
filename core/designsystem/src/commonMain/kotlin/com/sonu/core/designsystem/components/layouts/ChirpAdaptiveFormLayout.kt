@@ -31,6 +31,7 @@ import com.sonu.core.designsystem.components.brand.ChirpBrandLogo
 import com.sonu.core.designsystem.theme.ChirpTheme
 import com.sonu.core.designsystem.theme.extended
 import com.sonu.core.presentation.util.DeviceConfiguration
+import com.sonu.core.presentation.util.clearFocusOnTap
 import com.sonu.core.presentation.util.currentDeviceConfiguration
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
@@ -53,6 +54,7 @@ fun ChirpAdaptiveFormLayout(
         DeviceConfiguration.MOBILE_PORTRAIT -> {
             ChirpSurface(
                 modifier = modifier
+                    .clearFocusOnTap()
                     .consumeWindowInsets(WindowInsets.navigationBars)
                     .consumeWindowInsets(WindowInsets.displayCutout),
                 header = {

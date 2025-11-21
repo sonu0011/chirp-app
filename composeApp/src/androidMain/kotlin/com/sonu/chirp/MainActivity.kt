@@ -11,12 +11,21 @@ import com.sonu.core.designsystem.theme.ChirpTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
-        installSplashScreen()
+        var shouldShowSplashScreen = true
+
+        installSplashScreen().setKeepOnScreenCondition {
+            shouldShowSplashScreen
+        }
+
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         setContent {
             ChirpTheme {
-                App()
+                App(
+                    onAuthenticationChecked = {
+                        shouldShowSplashScreen = false
+                    }
+                )
             }
         }
     }

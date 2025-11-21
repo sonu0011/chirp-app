@@ -5,6 +5,7 @@ import com.sonu.core.data.dto.AuthInfoSerializable
 import com.sonu.core.data.dto.requests.EmailRequest
 import com.sonu.core.data.dto.requests.LoginRequest
 import com.sonu.core.data.dto.requests.RegisterRequest
+import com.sonu.core.data.dto.requests.ResetPasswordRequest
 import com.sonu.core.data.networking.get
 import com.sonu.core.data.networking.post
 import com.sonu.core.domain.auth.AuthInfo
@@ -61,5 +62,25 @@ class KtorAuthService(
         ).map { authInfoSerializable ->
             authInfoSerializable.toDomain()
         }
+    }
+
+    override suspend fun forgotPassword(email: String): EmptyResult<DataError.Remote> {
+        return httpClient.post<EmailRequest, Unit>(
+            route = "/auth/forgot-password",
+            body = EmailRequest(email)
+        )
+    }
+
+    override suspend fun resetPassword(
+        newPassword: String,
+        token: String
+    ): EmptyResult<DataError.Remote> {
+        return httpClient.post(
+            route = "/auth/reset-password",
+            body = ResetPasswordRequest(
+                newPassword = newPassword,
+                token = token
+            )
+        )
     }
 }

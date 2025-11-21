@@ -37,6 +37,7 @@ kotlin {
             implementation(projects.feature.chat.database)
             implementation(libs.koin.core)
             implementation(libs.jetbrains.compose.navigation)
+            implementation(libs.bundles.koin.common)
 
 
         }
